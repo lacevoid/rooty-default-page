@@ -1,56 +1,49 @@
-# sv
+# rooty-default-page
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Default landing page for `rooty.id` hostnames that do not have a real service yet. A visitor who arrives at an unmatched address sees an absurd greeting and the hostname they opened. There is nothing behind the address, and the page says so plainly.
 
-## Creating a project
+Live at https://rooty.id (and any `*.rooty.id` subdomain).
 
-If you're seeing this, you've probably already done this step. Congrats!
+## What it does
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- Shows the visitor hostname, set client side on mount. Nothing leaves the browser.
+- Greets with one line picked from a fixed pool of 100 absurd greetings in `src/lib/greetings.ts`.
+- Clicking anywhere on the page shuffles to a different greeting. The greeting block animates its height so the rest of the page does not jump.
+- No backend, database, cookies, analytics, or environment variables.
 
-To recreate this project with the same configuration:
+## Stack
 
-```sh
-# recreate this project
-npx sv@1.12.1 create --template minimal --types ts --no-add-ons --install npm .
-```
+- SvelteKit 3 with Svelte 5 (runes), TypeScript, Vite 8
+- Prerendered static output via `@sveltejs/adapter-static`, single route
+- Plain CSS in `src/app.css`, no Tailwind and no webfonts
+- Node 22 and npm
 
-## Adding features
+Exact versions are in `package.json`.
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
+## Develop
 
 ```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
+npm run check
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+`npm run build` writes the static site to `build/`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Layout
+
+```
+src/lib/greetings.ts     the 100 greetings
+src/routes/+page.svelte  page and shuffle interaction
+src/routes/+layout.ts    prerender flag
+src/app.css              design tokens and layout
+```
+
+## Specification
+
+`MASTER_BUILD_SPECIFICATION.md` in this repository is the source of truth for purpose, design decisions, accessibility targets, and build constraints.
+
+## Deployment
+
+Built in the workshop container and served as static files by nginx. Production hostnames are routed through the Cloudflare Tunnel `s1.rooty.id` to the nginx catch-all for `rooty.id` and `*.rooty.id`.
