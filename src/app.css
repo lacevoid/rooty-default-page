@@ -1,0 +1,97 @@
+:root {
+	--paper: #f6f1e7;
+	--ink: #211a13;
+	--accent: #9a3412;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	text-align: center;
+	padding: 24px 20px;
+}
+
+.host-line {
+	margin: 0 0 20px;
+	font-size: 1rem;
+}
+
+.hostname {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 6px;
+}
+
+.greeting {
+	margin: 0;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: clamp(2.2rem, 6vw, 4rem);
+	line-height: 1.08;
+	max-width: 16ch;
+	min-height: calc(1.08em * 4);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-wrap: balance;
+}
+
+.greeting-text {
+	animation: rise 0.45s ease both;
+}
+
+.explain {
+	margin: 20px auto 0;
+	max-width: 42ch;
+	font-size: 1.05rem;
+	line-height: 1.55;
+}
+
+footer {
+	padding: 20px;
+	text-align: center;
+	font-size: 0.95rem;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.greeting-box {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+@media (max-width: 480px) {
+	.greeting {
+		min-height: calc(1.08em * 6);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.greeting-text {
+		animation: none;
+	}
+}
