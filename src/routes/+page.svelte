@@ -7,9 +7,11 @@
 	let greeting = $state(greetings[0]);
 	let boxEl = $state<HTMLElement | null>(null);
 	let hostname = $state('alamat ini');
+	let isPlenger = $state(false);
 
 	onMount(() => {
 		hostname = window.location.hostname;
+		isPlenger = hostname === 'plenger.id' || hostname.endsWith('.plenger.id');
 	});
 
 	async function shuffle(): Promise<void> {
@@ -37,7 +39,7 @@
 </script>
 
 <svelte:head>
-	<title>Alamat tanpa layanan · rooty-default-page</title>
+	<title>{isPlenger ? 'Alamat tanpa layanan · plenger.id' : 'Alamat tanpa layanan · rooty-default-page'}</title>
 </svelte:head>
 
 <svelte:window onclick={shuffle} />
@@ -57,4 +59,4 @@
 	</p>
 </main>
 
-<footer>rooty.id</footer>
+<footer>{isPlenger ? 'plenger.id' : 'rooty.id'}</footer>
